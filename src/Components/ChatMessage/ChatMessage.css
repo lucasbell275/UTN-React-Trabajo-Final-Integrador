@@ -1,0 +1,17 @@
+.propioFalse {
+  text-align: left;
+  width: fit-content;
+  margin-bottom: 2.5%;
+  padding: 10px;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+.propioTrue {
+  width: fit-content;
+  margin-left: auto;
+  margin-bottom: 2.5%;
+  padding: 10px;
+  border-radius: 12px;
+  color: #ffffff;
+  background-color: #a970ff;
+}

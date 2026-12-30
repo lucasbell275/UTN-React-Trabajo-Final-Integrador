@@ -6,7 +6,7 @@ import chatsIniciales from "./Services/chats";
 
 function App() {
   const [chats, setChats] = useState(chatsIniciales);
-  console.log(chats);
+
 
   return (
     <>

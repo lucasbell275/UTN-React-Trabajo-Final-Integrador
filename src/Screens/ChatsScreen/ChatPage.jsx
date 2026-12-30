@@ -7,20 +7,17 @@ import { useEffect, useState } from "react";
 function ChatPage({ chats, setChats }) {
   const { id } = useParams();
   const chatEncontrado = chats.find((i) => i.id === Number(id));
-  console.log("Chat recibido:", chats);
-  console.log("Chat encontrado:", chatEncontrado);
   const [mensajeNuevo, setMensajeNuevo] = useState("");
 
   function enviarMensaje(evento) {
     evento.preventDefault();
 
-    const cloned_messages = [...chatEncontrado.mensajes];
+
     const mensaje_nuevo = {
       id: chatEncontrado.mensajes.length + 1,
       mensaje: mensajeNuevo,
       propioBoolean: true,
     };
-    cloned_messages.push(mensaje_nuevo);
     const arrayMensajesNuevo = chats.map((chat) =>
       chat.id === chatEncontrado.id
         ? {

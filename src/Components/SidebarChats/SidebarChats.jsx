@@ -8,7 +8,12 @@ function SidebarChats({ chats }) {
         <div key={chat.id}>
           <Link to={"/chat/" + chat.id}>
             <span>{chat.nombre}</span>
-            <p>{chat.mensajes[chat.mensajes.length - 1].mensaje}</p>
+            {
+              chat.mensajes.length >= 1 ?             <p>{chat.mensajes[chat.mensajes.length - 1].mensaje}</p> 
+              :
+              <p>No hay mensajes...</p>
+            }
+
           </Link>
         </div>
       ))}

@@ -3,6 +3,7 @@ const chats = [
     id: 1,
     nombre: "Martina",
     en_linea: true,
+    numero: 1150423293,
 
     mensajes: [
       { id_mensaje: 1, propioBoolean: false, mensaje: "Hola" },
@@ -12,7 +13,7 @@ const chats = [
         id_mensaje: 4,
         propioBoolean: true,
         mensaje:
-          "Acordate de descolgar la ropa antes de que se largue a llover"
+          "Acordate de descolgar la ropa antes de que se largue a llover",
       },
     ],
   },
@@ -20,7 +21,7 @@ const chats = [
     id: 2,
     nombre: "Matias",
     en_linea: false,
-
+    numero: 1151432532,
     mensajes: [
       { id_mensaje: 1, propioBoolean: false, mensaje: "Hola" },
       {

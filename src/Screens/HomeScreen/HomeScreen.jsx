@@ -1,6 +1,6 @@
 import SidebarChats from "../../Components/SidebarChats/SidebarChats"
-import chats from "../../Services/chats";
-function HomeScreen() {
+
+function HomeScreen({chats}) {
   return (
     <div>
       <SidebarChats chats={chats}/>

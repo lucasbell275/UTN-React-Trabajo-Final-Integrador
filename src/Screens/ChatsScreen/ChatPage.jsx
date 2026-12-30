@@ -1,47 +1,59 @@
-import { useParams } from "react-router-dom"
-import chats from "../../Services/chats"
-import "./ChatPage.css"
+import { Link, useParams } from "react-router-dom";
+import "./ChatPage.css";
 import ChatMessage from "../../Components/ChatMessage/ChatMessage";
 import { useEffect, useState } from "react";
 
-function ChatPage() {
 
+function ChatPage({ chats, setChats }) {
   const { id } = useParams();
   const chatEncontrado = chats.find((i) => i.id === Number(id));
-  const [mensajeHistorial, setMensajeHistorial] = useState(chatEncontrado.mensajes);
+  console.log("Chat recibido:", chats);
+  console.log("Chat encontrado:", chatEncontrado);
   const [mensajeNuevo, setMensajeNuevo] = useState("");
 
-  function enviarMensaje(evento){
-    evento.preventDefault()
+  function enviarMensaje(evento) {
+    evento.preventDefault();
 
-    const cloned_messages = [...mensajeHistorial]
+    const cloned_messages = [...chatEncontrado.mensajes];
     const mensaje_nuevo = {
-      id: mensajeHistorial.length + 1,
+      id: chatEncontrado.mensajes.length + 1,
       mensaje: mensajeNuevo,
       propioBoolean: true,
-    }
-    cloned_messages.push(mensaje_nuevo)
-    setMensajeHistorial(cloned_messages)
-    setMensajeNuevo("")
+    };
+    cloned_messages.push(mensaje_nuevo);
+    const arrayMensajesNuevo = chats.map((chat) =>
+      chat.id === chatEncontrado.id
+        ? {
+            ...chat,
+            mensajes: [...chat.mensajes, mensaje_nuevo],
+          }
+        : chat,
+    );
+    setChats(arrayMensajesNuevo);
+    setMensajeNuevo("");
   }
 
   return (
     <div>
       <header className="chatHeader">
-        {" "}
+        <Link to="/">Volver</Link>
         Nombre del chat: {chatEncontrado.nombre}
       </header>
-      {mensajeHistorial.map((mens) => (
+      {chatEncontrado.mensajes.map((mens) => (
         <div key={mens.id}>
-          <ChatMessage mens={mens}/>
+          <ChatMessage mens={mens} />
         </div>
       ))}
       <form onSubmit={enviarMensaje}>
-        <input type="text" value={mensajeNuevo} onChange={(evento) => setMensajeNuevo(evento.target.value)} />
+        <input
+          type="text"
+          value={mensajeNuevo}
+          onChange={(evento) => setMensajeNuevo(evento.target.value)}
+        />
         <button type="submit">Mandar mensaje</button>
       </form>
     </div>
   );
 }
 
-export default ChatPage
+export default ChatPage;

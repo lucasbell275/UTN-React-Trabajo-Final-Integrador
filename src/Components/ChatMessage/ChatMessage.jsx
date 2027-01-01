@@ -7,7 +7,7 @@ function ChatMessage({ mens }) {
        key={mens.id}
     >
       <p>{mens.mensaje}</p>
-      <span>
+      <span className="mensajeHora">
         {new Date(mens.timestamp).toLocaleTimeString("es-AR", {
           hour: "2-digit",
           minute: "2-digit",

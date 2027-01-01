@@ -1,10 +1,11 @@
+import defaultAvatar from "../assets/default-avatar.webp";
 const chats = [
   {
     id: 1,
     nombre: "Martina",
     en_linea: true,
     numero: 1150423293,
-
+    avatar: defaultAvatar,
     mensajes: [
       {
         id_mensaje: 1,
@@ -38,6 +39,7 @@ const chats = [
     nombre: "Matias",
     en_linea: false,
     numero: 1151432532,
+    avatar: defaultAvatar,
     mensajes: [
       {
         id_mensaje: 1,

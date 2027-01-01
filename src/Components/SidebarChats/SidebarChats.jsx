@@ -39,7 +39,11 @@ function SidebarChats({ chats }) {
       {chats.map((chat) => (
         <Link className="linkSidebar" to={"/chat/" + chat.id}>
           <div className="chat-bubble" key={chat.id}>
-            <span className="contact-name">{chat.nombre}</span>
+            <div className="imagenNombre">
+              <img className="imagenAvatar" src={chat.avatar} alt="" />
+              <span className="contact-name">{chat.nombre}</span>
+            </div>
+
             {chat.mensajes.length >= 1 ? (
               <p className="message">
                 {chat.mensajes[chat.mensajes.length - 1].mensaje}

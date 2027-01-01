@@ -1,12 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import  "./NewContact.css"
-import {Link, Navigate} from "react-router-dom"
+import {Link, useNavigate} from "react-router-dom"
+import defaultAvatar from "../../assets/default-avatar.webp"
 
 
 export default function NewContact({ chats, setChats }) {
     const [nombreChatNuevo, setNombreChatNuevo] = useState("");
     const [numeroChatNuevo, setNumeroChatNuevo] = useState("");
-    const [formNuevoChatEnviado, setFormNuevoChatEnviado] = useState(false);
+    const [idChatNuevo, setIdChatNuevo] = useState(null);
+    const navigate = useNavigate();
+    useEffect(() => {
+      if(idChatNuevo !== null){
+        navigate(`/chat/${idChatNuevo}`);
+      }
+    }, [idChatNuevo])
     function enviarChat(evento) {
       evento.preventDefault();
 
@@ -19,6 +26,7 @@ export default function NewContact({ chats, setChats }) {
         numero: numeroChatNuevo,
         mensajes: [],
         en_linea: false,
+        avatar: defaultAvatar,
       };
       const chats_clon = [...chats];
       chats_clon.push(nuevoChat);
@@ -26,7 +34,7 @@ export default function NewContact({ chats, setChats }) {
       setNombreChatNuevo("");
       setNumeroChatNuevo("");
 
-      setFormNuevoChatEnviado(true)
+      setIdChatNuevo(nuevoChat.id)
 
     }
   return (
@@ -53,9 +61,7 @@ export default function NewContact({ chats, setChats }) {
           </Link>
           <h3>Nuevo contacto</h3>
         </header>
-        {formNuevoChatEnviado ? (
-          <Navigate to="/" />
-        ) : (
+
           <form onSubmit={enviarChat} className="newContactForm">
             <div className="grupoForm">
               <label for="nombre">Nombre completo</label>
@@ -86,7 +92,7 @@ export default function NewContact({ chats, setChats }) {
               Agregar contacto
             </button>
           </form>
-        )}
+        
       </div>
     </div>
   );

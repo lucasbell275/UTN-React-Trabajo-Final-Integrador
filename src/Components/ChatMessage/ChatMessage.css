@@ -8,9 +8,14 @@
   background-color: #303036;
   margin-left: 1rem;
   color: #ADADB8;
+  font-family: Inter;
+    overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 70%;
 }
 .propioTrue {
   width: fit-content;
+  max-width: 300px;
   margin-left: auto;
   margin-right: 1rem;
   margin-bottom: 2.5%;
@@ -18,4 +23,13 @@
   border-radius: 12px;
   color: #EFEFF1;
   background-color: 	#9147FF;
+  font-family: Inter;
+    overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 70%;
+}
+
+.mensajeHora{
+  color: #efeff12f;
+  font-size: small;
 }

@@ -1,95 +1,173 @@
+
 * {
   box-sizing: border-box;
 }
-html, body, #root {
+
+html,
+body,
+#root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   background-color: #1F1F23;
 }
 
-.layout {
+.chatLayout {
   display: flex;
   width: 100%;
   height: 100dvh;
   overflow: hidden;
 }
 
-
 .chatMain {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   height: 100%;
   min-height: 0;
   overflow: hidden;
 }
+
 .chatHeader {
   flex-shrink: 0;
   background-color: #18181b;
   color: #8747ff;
-  padding: 0px;
+  padding: 0.5rem 0;
   font-size: 28px;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
 }
-.imagenAvatarChat{
+
+.imagenAvatarChat {
   width: 48px;
   height: 48px;
   object-fit: cover;
   margin-left: 1rem;
-background-color: #8747ff;
-border-radius: 50%;
+  background-color: #8747ff;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .chatNombre {
-  margin-left: 1rem;
+  margin-left: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.mobileBackLink {
+  display: none;
+  color: #9147FF;
+  text-decoration: none;
+  font-size: 2rem;
+  padding: 0 0.5rem;
 }
 
 .mensajesContainer {
   flex: 1;
   min-height: 0;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 0.5rem;
 }
 
 .inputFormMensaje {
   flex: 1;
   min-width: 0;
   padding: 0.8rem 1rem;
-  font-size: large;
+  font-size: 1rem;
   background-color: transparent;
-  color: #EFEFF1 ;
+  color: #EFEFF1;
   border: none;
-
   outline: none;
 }
 
 .formMensajeLayout {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
   width: 100%;
   background-color: #1F1F23;
-  border: none;
-  outline: none;
-  border-top: 1px solid #323239 ;
-  padding: 0.2rem
+  border-top: 1px solid #323239;
+  padding: 0.2rem;
 }
 
-.formBotonEnviar{
+.formBotonEnviar {
+  flex-shrink: 0;
   background-color: transparent;
   border: none;
   padding: 1rem;
-  margin-right: 1rem;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  border-radius: 1rem;
 }
 
-.formBotonEnviar:hover{
-    background-color: #27272a;
-      transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-    border-radius: 1rem;
+.formBotonEnviar:hover {
+  background-color: #27272a;
+  transition: background-color 0.2s ease;
+}
+
+.chatNoEncontrado {
+  color: #ADADB8;
+  padding: 2rem;
+}
+
+
+@media (max-width: 900px) {
+  .chatHeader {
+    font-size: 24px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .chatLayout {
+    height: 100dvh;
+  }
+
+  .chatLayout .sidebarChats {
+    display: none;
+  }
+
+  .chatMain {
+    width: 100%;
+  }
+
+  .chatHeader {
+    font-size: 20px;
+    min-height: 65px;
+    margin-bottom: 0.5rem;
+  }
+
+  .mobileBackLink {
+    display: block;
+  }
+
+  .imagenAvatarChat {
+    width: 40px;
+    height: 40px;
+    margin-left: 0;
+  }
+
+  .chatNombre {
+    font-size: 1.1rem;
+    margin-left: 0.3rem;
+  }
+
+  .formMensajeLayout {
+    padding: 0.3rem;
+  }
+
+  .inputFormMensaje {
+    font-size: 16px;
+    padding: 0.7rem;
+  }
+
+  .formBotonEnviar {
+    padding: 0.7rem;
+    margin-right: 0;
+  }
 }

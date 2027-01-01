@@ -1,3 +1,105 @@
+
+.newContactLayout {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  font-family: Inter, sans-serif;
+  background-color: #1F1F23;
+}
+
+.newContactCard {
+  background-color: #27272c;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 450px;
+  min-height: 450px;
+  box-sizing: border-box;
+}
+
+.newContactHeader {
+  text-align: center;
+  color: #9147ff;
+  border-bottom: 1px solid #723bc6;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 8vw, 5rem);
+  align-items: center;
+  font-family: Inter, sans-serif;
+  font-weight: bold;
+}
+
+.newContactHeader h3 {
+  margin: 0;
+}
+
+.svgHeader {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  flex-shrink: 0;
+}
+
+.svgHeader:hover {
+  background-color: #36363a;
+  transition: background-color 0.2s ease;
+  border-radius: 0.5rem;
+}
+
+.newContactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.grupoForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grupoForm label {
+  font-size: 14px;
+  color: #a3a0a0;
+}
+
+.formInput {
+  padding: 0.75rem 1rem;
+  background-color: #36363d;
+  border-radius: 0.5rem;
+  border: none;
+  color: #efeff1;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.formInput:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(101, 69, 109, 0.2);
+}
+
+.botonEnviar {
+  padding: 0.7rem;
+  background-color: #9147ff;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+}
+
+.botonEnviar:hover {
+  background-color: #7137c7;
+  transition: background-color 0.2s ease;
+}
+
+
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -10,96 +112,33 @@ input[type="number"] {
 }
 
 
-.newContactLayout {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: Inter;
+@media (max-width: 500px) {
+  .newContactLayout {
+    padding: 1rem;
+  }
+
+  .newContactCard {
+    padding: 1.5rem;
+    min-height: auto;
+  }
+
+  .newContactHeader {
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+
+  .newContactHeader h3 {
+    font-size: 1.1rem;
+  }
+
+  .newContactForm {
+    gap: 1.5rem;
+  }
 }
 
-.newContactCard {
-  background-color: #27272c;
-  padding: 1rem 2rem;
-  border-radius: 1rem;
-  width: 450px;
-  min-height: 450px;
-  box-sizing: border-box;
-}
 
-.newContactHeader {
-  text-align: center;
-  color: #9147ff;
-  border-bottom: 1px solid #723bc6;
-  margin-bottom: 3rem;
-  display: flex;
-  flex-direction: row;
-  gap: 5rem;
-  align-items: center;
-  font-family: Inter;
-  font-weight: bold;
-  
-}
-
-.svgHeader{
-    padding: 0.5rem;
-    
-}
-
-.svgHeader:hover {
-  background-color: #36363a;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-border-radius: 0.5rem;
-}
-
-.newContactForm {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-.grupoForm {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-label {
-  font-size: 14px;
-  color: #a3a0a0;
-}
-
-.formInput {
-    padding: 0.75rem 1rem;
-    background-color: #36363d;
-    border-radius: 0.5rem;
-    border: none;
-    color: #efeff1;
-    text-align: left;
-    box-sizing: border-box;
-    width: 100%;
-}
-.formInput:focus-visible{
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(101, 69, 109, 0.2);
-
-}
-
-.botonEnviar{
-    padding: 0.5rem 0rem 0.5rem 0rem;
-    background-color: #9147ff;
-    color: white;
-    font-weight: 500;
-    font-size: 14px;
-    border-radius: 0.6rem;
-    border-color: transparent;
-}
-
-.botonEnviar:hover{
-      background-color: #7137c7;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-border-radius: 0.5rem;
+@media (max-width: 350px) {
+  .newContactCard {
+    padding: 1rem;
+  }
 }

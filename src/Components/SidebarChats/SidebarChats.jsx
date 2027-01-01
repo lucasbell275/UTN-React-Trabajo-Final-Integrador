@@ -1,9 +1,16 @@
+import { useState } from "react";
 import "./SidebarChats.css";
 import { Link } from "react-router-dom";
 
 function SidebarChats({ chats }) {
+  const [busqueda, setBusqueda] = useState("");
+
+  const chatFiltrado = chats.filter((chat) =>
+    chat.nombre.toLowerCase().includes(busqueda.toLowerCase()),
+  );
+
   return (
-    <aside>
+    <aside className="sidebarChats">
       <header className="linksHeaderSidebar">
         <Link to="/" className="linkHeader1">
           <svg
@@ -13,13 +20,10 @@ function SidebarChats({ chats }) {
             viewBox="0 0 24 24"
             fill="#723BC6"
           >
-            <title fill="#723BC6">home-line</title>
-            <path
-              fill="#723BC6"
-              d="M21 20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.49a1 1 0 0 1 .386-.79l8-6.223a1 1 0 0 1 1.228 0l8 6.223a1 1 0 0 1 .386.79zm-2-1V9.978l-7-5.444l-7 5.444V19z"
-            />
+            <path d="M21 20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.49a1 1 0 0 1 .386-.79l8-6.223a1 1 0 0 1 1.228 0l8 6.223a1 1 0 0 1 .386.79zm-2-1V9.978l-7-5.444l-7 5.444V19z" />
           </svg>
         </Link>
+
         <Link to="/chat/nuevo" className="linkHeader2">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -28,32 +32,39 @@ function SidebarChats({ chats }) {
             viewBox="0 0 26 26"
             fill="#9147FF"
           >
-            <title fill="#9147FF">create-new</title>
-            <path
-              fill="#9147FF"
-              d="M22.438-.063c-.375 0-.732.17-1.032.47l-.718.687l4.218 4.218l.688-.718c.6-.6.6-1.494 0-2.094L23.5.406c-.3-.3-.688-.469-1.063-.469zM20 1.688l-1.094.907l4.5 4.5l1-1zm-1.688 1.625l-9.03 8.938a1 1 0 0 0-.126.125l-.062.031a1 1 0 0 0-.219.438l-1.219 4.281a.975.975 0 0 0 1.219 1.219l4.281-1.219a.98.98 0 0 0 .656-.531l8.876-8.782L21 6v.094l-1.188-1.188h.094l-1.593-1.593zM.813 4A1 1 0 0 0 0 5v20a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V14a1 1 0 1 0-2 0v10H2V6h10a1 1 0 1 0 0-2H1a1 1 0 0 0-.094 0a1 1 0 0 0-.094 0zm9.813 9.813l1.375.093l.094 1.5l-1.375.406l-.531-.53z"
-            />
+            <path d="M22.438-.063c-.375 0-.732.17-1.032.47l-.718.687l4.218 4.218l.688-.718c.6-.6.6-1.494 0-2.094L23.5.406c-.3-.3-.688-.469-1.063-.469zM20 1.688l-1.094.907l4.5 4.5l1-1zm-1.688 1.625l-9.03 8.938a1 1 0 0 0-.126.125l-.062.031a1 1 0 0 0-.219.438l-1.219 4.281a.975.975 0 0 0 1.219 1.219l4.281-1.219a.98.98 0 0 0 .656-.531l8.876-8.782L21 6v.094l-1.188-1.188h.094l-1.593-1.593zM.813 4A1 1 0 0 0 0 5v20a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V14a1 1 0 1 0-2 0v10H2V6h10a1 1 0 1 0 0-2H1a1 1 0 0 0-.094 0a1 1 0 0 0-.094 0zm9.813 9.813l1.375.093l.094 1.5l-1.375.406l-.531-.53z" />
           </svg>
         </Link>
       </header>
-      {chats.map((chat) => (
-        <Link className="linkSidebar" to={"/chat/" + chat.id}>
-          <div className="chat-bubble" key={chat.id}>
-            <div className="imagenNombre">
-              <img className="imagenAvatar" src={chat.avatar} alt="" />
-              <span className="contact-name">{chat.nombre}</span>
-            </div>
 
-            {chat.mensajes.length >= 1 ? (
-              <p className="message">
-                {chat.mensajes[chat.mensajes.length - 1].mensaje}
-              </p>
-            ) : (
-              <p className="no-message">No hay mensajes...</p>
-            )}
-          </div>
-        </Link>
-      ))}
+      <input
+        className="busquedaChat"
+        type="text"
+        placeholder="Buscar chats..."
+        value={busqueda}
+        onChange={(evento) => setBusqueda(evento.target.value)}
+      />
+
+      <div className="listaChats">
+        {chatFiltrado.map((chat) => (
+          <Link className="linkSidebar" to={"/chat/" + chat.id} key={chat.id}>
+            <div className="chat-bubble">
+              <div className="imagenNombre">
+                <img className="imagenAvatar" src={chat.avatar} alt="" />
+                <span className="contact-name">{chat.nombre}</span>
+              </div>
+
+              {chat.mensajes.length >= 1 ? (
+                <p className="message">
+                  {chat.mensajes[chat.mensajes.length - 1].mensaje}
+                </p>
+              ) : (
+                <p className="no-message">No hay mensajes...</p>
+              )}
+            </div>
+          </Link>
+        ))}
+      </div>
     </aside>
   );
 }

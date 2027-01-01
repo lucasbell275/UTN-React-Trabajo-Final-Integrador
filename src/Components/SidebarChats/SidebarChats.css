@@ -1,66 +1,70 @@
 
+.sidebarChats {
+  padding: 1.5rem;
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 360px;
+  min-width: 360px;
+  flex-shrink: 0;
+  background-color: #18181b;
+}
 
 .message {
   color: #ADADB8;
   font-size: 16px;
-    overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
   white-space: normal;
-  line-clamp: 3;
-    display: -webkit-box;
+  display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   line-clamp: 3;
+  -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
-
-
-.linkHeader1{
-    padding: 4px;
+.linkHeader1,
+.linkHeader2 {
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  border-radius: 0.5rem;
 }
 
-.linkHeader1:hover{
-    background-color: #27272a;
-      transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+.linkHeader1:hover,
+.linkHeader2:hover {
+  background-color: #27272a;
+  transition: background-color 0.2s ease;
 }
 
-.linkHeader2{
-    padding: 7px;
-    
+.busquedaChat {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: none;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.2rem;
+  border: none;
+  border-bottom: 1px solid #723bc6;
+  color: #ADADB8;
+  font-size: 1rem;
 }
 
-.linkHeader2:hover{
-    background-color: #27272a;
-      transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-aside {
-  padding: 1.5rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  max-width: 360px;
-  background-color: #18181b;
-  border-right: 0px solid #1e1e22 
+.busquedaChat:focus {
+  border-bottom: 2px solid #723bc6;
 }
 
 .linkSidebar {
+  display: block;
   text-decoration: none;
-    font-family: "Inter";
+  font-family: Inter, sans-serif;
 }
 
 .linksHeaderSidebar {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #723bc6;
-  
 }
 
 .chat-bubble {
@@ -68,25 +72,23 @@ aside {
   border-radius: 1rem;
   padding: 1rem;
   margin-bottom: 1rem;
-}
-.chat-bubble:hover {
-  background-color: #27272a;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.no-message{
+.chat-bubble:hover {
+  background-color: #27272a;
+}
+
+.no-message {
   color: #914cf78d;
   font-weight: 300;
 }
 
 .imagenNombre {
   display: flex;
-
   align-items: center;
-
   gap: 12px;
+  min-width: 0;
 }
 
 .imagenAvatar {
@@ -94,12 +96,37 @@ aside {
   height: 48px;
   object-fit: cover;
   background-color: #9147FF;
-  border-radius: 100%;
+  border-radius: 50%;
   flex-shrink: 0;
 }
-.contact-name{
-    font-size: large;
-    font-weight: bold;
-    color: #9147FF;
+
+.contact-name {
+  font-size: large;
+  font-weight: bold;
+  color: #9147FF;
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 900px) {
+  .sidebarChats {
+    width: 300px;
+    min-width: 300px;
+    padding: 1.2rem;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .sidebarChats {
+    width: 100%;
+    min-width: 0;
+    height: 100dvh;
+    padding: 1.2rem;
+  }
+
+  .chat-bubble {
+    padding: 1rem;
+  }
 }

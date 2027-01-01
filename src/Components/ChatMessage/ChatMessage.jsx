@@ -1,6 +1,6 @@
 import "./ChatMessage.css";
 function ChatMessage({ mens }) {
-  console.log(mens.timestamp)
+
   return (
     <div
       className={mens.propioBoolean ? "propioTrue" : "propioFalse"}

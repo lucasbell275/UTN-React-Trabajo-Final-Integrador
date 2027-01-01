@@ -1,3 +1,78 @@
-.text{
-    color: white;
+.message {
+  color: white;
+  font-size: 16px;
 }
+
+.contact-name{
+    font-size: large;
+    font-weight: bold;
+    color: #9147FF;
+
+}
+
+.linkHeader1{
+    padding: 4px;
+}
+
+.linkHeader1:hover{
+    background-color: #27272a;
+      transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.linkHeader2{
+    padding: 6px;
+    
+}
+
+.linkHeader2:hover{
+    background-color: #27272a;
+      transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+aside {
+  padding: 1.25rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  max-width: 360px;
+  background-color: #18181b;
+}
+
+.linkSidebar {
+  text-decoration: none;
+    font-family: "Inter";
+}
+
+.linksHeaderSidebar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #723bc6;
+  
+}
+
+.chat-bubble {
+  background-color: #1f1f23;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.chat-bubble:hover {
+  background-color: #27272a;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.no-message{
+  color: #723bc6;
+  font-weight: 300;
+}
+
+

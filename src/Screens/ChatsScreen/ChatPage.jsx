@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import "./ChatPage.css";
 import ChatMessage from "../../Components/ChatMessage/ChatMessage";
 import { useEffect, useState } from "react";
-
+import SidebarChats from "../../Components/SidebarChats/SidebarChats";
 
 function ChatPage({ chats, setChats }) {
   const { id } = useParams();
@@ -12,11 +12,11 @@ function ChatPage({ chats, setChats }) {
   function enviarMensaje(evento) {
     evento.preventDefault();
 
-
     const mensaje_nuevo = {
-      id: chatEncontrado.mensajes.length + 1,
+      id_mensaje: chatEncontrado.mensajes.length + 1,
       mensaje: mensajeNuevo,
       propioBoolean: true,
+      timestamp: Date.now(),
     };
     const arrayMensajesNuevo = chats.map((chat) =>
       chat.id === chatEncontrado.id
@@ -31,24 +31,30 @@ function ChatPage({ chats, setChats }) {
   }
 
   return (
-    <div>
-      <header className="chatHeader">
-        <Link to="/">Volver</Link>
-        Nombre del chat: {chatEncontrado.nombre}
-      </header>
-      {chatEncontrado.mensajes.map((mens) => (
-        <div key={mens.id}>
-          <ChatMessage mens={mens} />
-        </div>
-      ))}
-      <form onSubmit={enviarMensaje}>
-        <input
-          type="text"
-          value={mensajeNuevo}
-          onChange={(evento) => setMensajeNuevo(evento.target.value)}
-        />
-        <button type="submit">Mandar mensaje</button>
-      </form>
+    <div className="layout">
+      
+        <SidebarChats chats={chats} />
+      
+
+      <main>
+        <header className="chatHeader">
+
+          <p> {chatEncontrado.nombre}</p>
+        </header>
+        {chatEncontrado.mensajes.map((mens) => (
+          <div key={mens.id}>
+            <ChatMessage mens={mens} />
+          </div>
+        ))}
+        <form onSubmit={enviarMensaje}>
+          <input
+            type="text"
+            value={mensajeNuevo}
+            onChange={(evento) => setMensajeNuevo(evento.target.value)}
+          />
+          <button type="submit">Mandar mensaje</button>
+        </form>
+      </main>
     </div>
   );
 }

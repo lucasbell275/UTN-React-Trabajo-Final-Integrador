@@ -3,6 +3,7 @@ import "./ChatPage.css";
 import ChatMessage from "../../Components/ChatMessage/ChatMessage";
 import { useState } from "react";
 import SidebarChats from "../../Components/SidebarChats/SidebarChats";
+import NotFoundScreen from "../NotFoundScreen/NotFoundScreen";
 
 function ChatPage({ chats, setChats }) {
   const { id } = useParams();
@@ -34,7 +35,9 @@ function ChatPage({ chats, setChats }) {
     setMensajeNuevo("");
   }
 
-
+  if (!chatEncontrado) {
+    return <NotFoundScreen />;
+  }
 
   return (
     <div className="chatLayout">

@@ -25,7 +25,7 @@ function App() {
           path="/chat/nuevo"
           element={<NewContact chats={chats} setChats={setChats} />}
         />
-        <Route path="/*" element={<NotFoundScreen/>}/> 
+        <Route path="*" element={<NotFoundScreen/>}/> 
       </Routes>
     </>
   );

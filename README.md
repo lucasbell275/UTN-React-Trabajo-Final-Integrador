@@ -1,16 +1,20 @@
-# React + Vite
+Trabajo Practico Final Integrador -  Desarrollo en React JS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Clon de Chat.
 
-Currently, two official plugins are available:
+Sidebar con hovers para acceder a contactos, crear nuevos y buscar los que ya hay.
+Chat con animaciones CSS, con timestamps inclusive.
+Diseño responsive.
+Se utilizo React Router, React, JS, CSS, UseState, UseEffect.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Instalacion
+1. Clonar el repositorio 
+https://github.com/lucasbell275/UTN-React-Trabajo-Final-Integrador.git
+2. Entrar a su carpeta.
+cd UTN-React-Trabajo-Final-Integrador
+3. Instalar dependencias
+npm install
+4. Iniciar servidor de desarrollo
+npm run dev
+5. Abrir en nuestro navegador la direccion que nos aparece en nuestra terminal.

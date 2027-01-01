@@ -49,10 +49,10 @@ export default function NewContact({ chats, setChats }) {
               viewBox="0 0 24 24"
               fill="none"
               stroke="#9147FF"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-arrow-left"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-arrow-left"
               aria-hidden="true"
             >
               <path d="m12 19-7-7 7-7"></path>
@@ -62,37 +62,36 @@ export default function NewContact({ chats, setChats }) {
           <h3>Nuevo contacto</h3>
         </header>
 
-          <form onSubmit={enviarChat} className="newContactForm">
-            <div className="grupoForm">
-              <label for="nombre">Nombre completo</label>
-              <input
-                type="text"
-                onChange={(evento) => setNombreChatNuevo(evento.target.value)}
-                value={nombreChatNuevo}
-                name="nombre"
-                className="formInput"
-                id="nombre"
-                placeholder="Nombre..."
-              />
-            </div>
-            <div className="grupoForm">
-              <label for="numero">Numero de telefono</label>
-              <input
-                type="number"
-                onChange={(evento) => setNumeroChatNuevo(evento.target.value)}
-                value={numeroChatNuevo}
-                name="numero"
-                id="numero"
-                className="formInput"
-                placeholder="Numero...."
-              />
-            </div>
+        <form onSubmit={enviarChat} className="newContactForm">
+          <div className="grupoForm">
+            <label htmlFor="nombre">Nombre completo</label>
+            <input
+              type="text"
+              onChange={(evento) => setNombreChatNuevo(evento.target.value)}
+              value={nombreChatNuevo}
+              name="nombre"
+              className="formInput"
+              id="nombre"
+              placeholder="Nombre..."
+            />
+          </div>
+          <div className="grupoForm">
+            <label htmlFor="numero">Numero de telefono</label>
+            <input
+              type="number"
+              onChange={(evento) => setNumeroChatNuevo(evento.target.value)}
+              value={numeroChatNuevo}
+              name="numero"
+              id="numero"
+              className="formInput"
+              placeholder="Numero...."
+            />
+          </div>
 
-            <button type="submit" className="botonEnviar">
-              Agregar contacto
-            </button>
-          </form>
-        
+          <button type="submit" className="botonEnviar">
+            Agregar contacto
+          </button>
+        </form>
       </div>
     </div>
   );

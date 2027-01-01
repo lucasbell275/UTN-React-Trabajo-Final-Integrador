@@ -34,14 +34,7 @@ function ChatPage({ chats, setChats }) {
     setMensajeNuevo("");
   }
 
-  if (!chatEncontrado) {
-    return (
-      <div className="chatNoEncontrado">
-        <p>Este chat no existe.</p>
-        <Link to="/">Volver a los contactos</Link>
-      </div>
-    );
-  }
+
 
   return (
     <div className="chatLayout">

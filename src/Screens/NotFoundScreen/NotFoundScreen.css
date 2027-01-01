@@ -1,0 +1,33 @@
+.notFoundLayout{
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Inter;
+}
+
+.volverHome{
+    display: flex;
+    flex-direction: row;
+    font-size: 24px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.volverHome:hover{
+      background-color: #27272a;
+  transition: background-color 0.2s ease;
+
+}
+
+h4{
+    font-size: 20px;
+    color: #ADADB8;
+    text-align: center;
+    max-width: 300px;
+}

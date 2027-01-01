@@ -4,6 +4,8 @@ import HomeScreen from "./Screens/HomeScreen/HomeScreen";
 import { useState } from "react";
 import chatsIniciales from "./Services/chats";
 import NewContact from "./Components/NewContact/NewContact"
+import NotFoundScreen from "./Screens/NotFoundScreen/NotFoundScreen";
+
 function App() {
   const [chats, setChats] = useState(chatsIniciales);
 
@@ -23,6 +25,7 @@ function App() {
           path="/chat/nuevo"
           element={<NewContact chats={chats} setChats={setChats} />}
         />
+        <Route path="/*" element={<NotFoundScreen/>}/> 
       </Routes>
     </>
   );
